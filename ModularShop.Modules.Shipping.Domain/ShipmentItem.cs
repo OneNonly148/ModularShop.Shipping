@@ -1,8 +1,8 @@
-using ModularShop.SharedKernel.Domain;
+using ModularShop.Kernel.Domain;
 
 namespace ModularShop.Modules.Shipping.Domain;
 
-internal sealed class ShipmentItem : Entity
+public sealed class ShipmentItem : Entity
 {
     public Guid ShipmentId { get; private set; }
     public string ProductName { get; private set; } = default!;

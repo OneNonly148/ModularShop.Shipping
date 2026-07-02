@@ -1,6 +1,6 @@
 namespace ModularShop.Modules.Shipping.Domain;
 
-internal enum ShipmentStatus
+public enum ShipmentStatus
 {
     Pending = 1,
     Shipped = 2,

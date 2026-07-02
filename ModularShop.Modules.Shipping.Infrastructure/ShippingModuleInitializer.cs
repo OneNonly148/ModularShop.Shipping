@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using ModularShop.Kernel.Infrastructure;
 using ModularShop.Modules.Shipping.Domain;
-using ModularShop.Modules.Shipping.Infrastructure;
-using ModularShop.SharedKernel.Infrastructure;
+using ModularShop.Modules.Shipping.Infrastructure.Persistence;
 
-namespace ModularShop.Modules.Shipping;
+namespace ModularShop.Modules.Shipping.Infrastructure;
 
 /// <summary>Migrates the <c>shipping</c> schema and seeds historical shipments on startup.</summary>
 internal sealed class ShippingModuleInitializer : IModuleInitializer
@@ -32,10 +32,10 @@ internal sealed class ShippingModuleInitializer : IModuleInitializer
 }
 
 /// <summary>
-/// Seed data for Shipping (shipment ids use the prefix <c>40000000-…</c>). These deliberately
-/// mirror the historical orders seeded by the Sales module (order ids <c>30000000-…</c>) so the
-/// demo data is coherent. In normal operation Shipping learns about an order ONLY through the
-/// <c>OrderPlaced</c> event — this seed is a one-off for a populated first-run experience.
+/// Seed data for Shipping (shipment ids use the prefix <c>40000000-…</c>). These deliberately mirror
+/// the historical orders seeded by the Sales module (order ids <c>30000000-…</c>) so the demo data is
+/// coherent. In normal operation Shipping learns about an order ONLY through the <c>OrderPlaced</c>
+/// event — this seed is a one-off for a populated first-run experience.
 /// </summary>
 internal static class ShippingSeed
 {

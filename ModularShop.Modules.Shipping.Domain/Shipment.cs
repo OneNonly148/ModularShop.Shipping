@@ -1,4 +1,4 @@
-using ModularShop.SharedKernel.Domain;
+using ModularShop.Kernel.Domain;
 
 namespace ModularShop.Modules.Shipping.Domain;
 
@@ -7,7 +7,7 @@ namespace ModularShop.Modules.Shipping.Domain;
 /// integration event — Shipping only ever learns about an order through that event, never by
 /// reading the Sales tables. It keeps just the order info it needs (a copy), plus its own state.
 /// </summary>
-internal sealed class Shipment : Entity
+public sealed class Shipment : Entity
 {
     private readonly List<ShipmentItem> _items = new();
 
@@ -59,7 +59,7 @@ internal sealed class Shipment : Entity
     }
 
     /// <summary>Used only by seeding, to place a historical shipment into a known past state.</summary>
-    internal void ApplySeedState(ShipmentStatus status, string? carrier, string? trackingNumber, DateTime? shippedOnUtc, DateTime? deliveredOnUtc)
+    public void ApplySeedState(ShipmentStatus status, string? carrier, string? trackingNumber, DateTime? shippedOnUtc, DateTime? deliveredOnUtc)
     {
         Status = status;
         Carrier = carrier;

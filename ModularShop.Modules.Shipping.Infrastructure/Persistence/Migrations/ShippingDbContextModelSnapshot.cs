@@ -3,20 +3,17 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using ModularShop.Modules.Shipping.Infrastructure;
+using ModularShop.Modules.Shipping.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace ModularShop.Modules.Shipping.Migrations
+namespace ModularShop.Modules.Shipping.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(ShippingDbContext))]
-    [Migration("20260701071900_InitialCreate")]
-    partial class InitialCreate
+    partial class ShippingDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder

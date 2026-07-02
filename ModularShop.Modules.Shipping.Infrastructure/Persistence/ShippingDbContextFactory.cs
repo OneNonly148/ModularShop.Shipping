@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace ModularShop.Modules.Shipping.Infrastructure;
+namespace ModularShop.Modules.Shipping.Infrastructure.Persistence;
 
 /// <summary>Design-time factory so <c>dotnet ef</c> can build this module's DbContext independently.</summary>
 internal sealed class ShippingDbContextFactory : IDesignTimeDbContextFactory<ShippingDbContext>

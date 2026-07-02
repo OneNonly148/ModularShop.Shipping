@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using ModularShop.Kernel.Infrastructure.Persistence;
 using ModularShop.Modules.Shipping.Domain;
-using ModularShop.SharedKernel.Infrastructure.Persistence;
 
-namespace ModularShop.Modules.Shipping.Infrastructure;
+namespace ModularShop.Modules.Shipping.Infrastructure.Persistence;
 
 /// <summary>The Shipping module's own DbContext — all its tables live in the <c>shipping</c> schema.</summary>
 internal sealed class ShippingDbContext : ModuleDbContext
