@@ -64,6 +64,18 @@ public sealed class Shipment : Entity
         return true;
     }
 
+    /// <summary>
+    /// Cancels the shipment. Only a <see cref="ShipmentStatus.Pending"/> shipment may be cancelled — once
+    /// it has shipped or been delivered the call is a no-op and returns false. Invoked when the source
+    /// order is cancelled (the <c>OrderCancelled</c> integration event).
+    /// </summary>
+    public bool Cancel()
+    {
+        if (Status != ShipmentStatus.Pending) return false;
+        Status = ShipmentStatus.Cancelled;
+        return true;
+    }
+
     /// <summary>Used only by seeding, to place a historical shipment into a known past state.</summary>
     public void ApplySeedState(ShipmentStatus status, string? carrier, string? trackingNumber, DateTime? shippedOnUtc, DateTime? deliveredOnUtc)
     {
